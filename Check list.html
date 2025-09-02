@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checklist de Manutenção - Academia</title>
+    <!-- Inclui a biblioteca Tailwind CSS para o design responsivo -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Importa a fonte 'Inter' do Google Fonts */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8;
+        }
+        /* Estilos personalizados para a barra de rolagem */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background-color: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background-color: #f8fafc;
+        }
+        /* Estilo para os modais de sucesso e erro */
+        #success-modal, #error-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+        }
+        .modal-content {
+            background-color: #ffffff;
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            max-width: 90%;
+            width: 24rem;
+        }
+    </style>
+</head>
+<body class="flex items-start justify-center min-h-screen p-4 sm:p-6">
+
+    <div class="container bg-white max-w-2xl w-full rounded-2xl shadow-xl p-6 sm:p-8 space-y-6">
+        <h1 class="text-3xl font-bold text-gray-800 text-center">Checklist de Manutenção</h1>
+        <p class="text-gray-500 text-center text-sm">Por favor, preencha os campos para nos ajudar a identificar o problema.</p>
+        
+        <form id="checklistForm" class="space-y-6">
+            <!-- Seção 1: Dados do Cliente -->
+            <div class="space-y-4 p-4 border rounded-xl bg-gray-50 border-gray-200">
+                <h2 class="text-xl font-semibold text-gray-700">1. Dados do Cliente</h2>
+                <div>
+                    <label for="cliente" class="block text-sm font-medium text-gray-700 mb-1">Nome da Academia / Cliente</label>
+                    <input type="text" id="cliente" name="cliente" class="w-full p-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div>
+                    <label for="telefone" class="block text-sm font-medium text-gray-700 mb-1">Telefone / WhatsApp</label>
+                    <input type="text" id="telefone" name="telefone" class="w-full p-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+            </div>
+            
+            <!-- Seção 2: Informações do Equipamento -->
+            <div class="space-y-4 p-4 border rounded-xl bg-gray-50 border-gray-200">
+                <h2 class="text-xl font-semibold text-gray-700">2. Informações do Equipamento</h2>
+                <div>
+                    <label for="tipoEquipamento" class="block text-sm font-medium text-gray-700 mb-1">Tipo do Equipamento</label>
+                    <select id="tipoEquipamento" name="tipoEquipamento" class="w-full p-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <option value="">Selecione...</option>
+                        <option value="Esteira">Esteira</option>
+                        <option value="Bicicleta">Bicicleta</option>
+                        <option value="Elíptico">Elíptico</option>
+                        <option value="Musculação">Musculação</option>
+                        <option value="Outro">Outro</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="modelo" class="block text-sm font-medium text-gray-700 mb-1">Marca / Modelo</label>
+                    <input type="text" id="modelo" name="modelo" class="w-full p-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+            </div>
+
+            <!-- Seção 3: Detalhes do Problema -->
+            <div class="space-y-4 p-4 border rounded-xl bg-gray-50 border-gray-200">
+                <h2 class="text-xl font-semibold text-gray-700">3. Detalhes do Problema</h2>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Problema Principal</label>
+                    <div class="flex flex-wrap gap-4 mt-2">
+                        <div class="flex items-center">
+                            <input type="radio" id="naoLiga" name="situacao" value="Não liga" class="h-4 w-4 text-blue-600 border-gray-300 focus:ring-blue-500">
+                            <label for="naoLiga" class="ml-2 text-sm text-gray-700">Não liga</label>
+                        </div>
+                        <div class="flex items-center">
+                            <input type="radio" id="barulho" name="situacao" value="Barulho anormal" class="h-4 w-4 text-blue-600 border-gray-300 focus:ring-blue-500">
+                            <label for="barulho" class="ml-2 text-sm text-gray-700">Barulho anormal</label>
+                        </div>
+                        <div class="flex items-center">
+                            <input type="radio" id="painel" name="situacao" value="Painel com falha" class="h-4 w-4 text-blue-600 border-gray-300 focus:ring-blue-500">
+                            <label for="painel" class="ml-2 text-sm text-gray-700">Painel com falha</label>
+                        </div>
+                        <div class="flex items-center">
+                            <input type="radio" id="outro" name="situacao" value="Outro" class="h-4 w-4 text-blue-600 border-gray-300 focus:ring-blue-500">
+                            <label for="outro" class="ml-2 text-sm text-gray-700">Outro</label>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <label for="descricao" class="block text-sm font-medium text-gray-700 mb-1">Descrição Detalhada (Opcional)</label>
+                    <textarea id="descricao" name="descricao" rows="3" placeholder="Ex: 'O banco do leg press está solto'..." class="w-full p-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                </div>
+            </div>
+            
+            <!-- Botão de Ação -->
+            <div class="flex flex-col sm:flex-row gap-4 justify-center mt-6">
+                <button type="button" onclick="enviarPorWhatsapp()" class="w-full sm:w-auto py-3 px-6 rounded-full shadow-lg text-lg font-bold text-white bg-green-500 hover:bg-green-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-400 transition duration-150 ease-in-out">
+                    Enviar por WhatsApp
+                </button>
+            </div>
+        </form>
+
+        <!-- Mensagem de Sucesso (Modal) -->
+        <div id="success-modal" class="modal">
+            <div class="modal-content">
+                <div class="mx-auto flex items-center justify-center h-12 w-12 rounded-full bg-green-100 mb-4">
+                    <svg class="h-6 w-6 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                    </svg>
+                </div>
+                <h3 class="text-lg leading-6 font-medium text-gray-900 mb-2">Mensagem Gerada!</h3>
+                <p class="text-sm text-gray-500 mb-4">Em seguida, você será direcionado para o aplicativo de sua escolha.</p>
+                <p class="text-sm text-gray-500 font-semibold mb-4">Se a tela não mudar, verifique se o WhatsApp está instalado e se seu navegador não está bloqueando pop-ups.</p>
+                <button id="close-success-modal" class="mt-3 w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-2 bg-blue-600 text-base font-medium text-white hover:bg-blue-700">
+                    Fechar
+                </button>
+            </div>
+        </div>
+
+        <!-- Mensagem de Erro (Modal) -->
+        <div id="error-modal" class="modal">
+            <div class="modal-content">
+                <div class="mx-auto flex items-center justify-center h-12 w-12 rounded-full bg-red-100 mb-4">
+                    <svg class="h-6 w-6 text-red-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.332 16c-.77 1.333.192 3 1.732 3z" />
+                    </svg>
+                </div>
+                <h3 class="text-lg leading-6 font-medium text-gray-900 mb-2">Oops!</h3>
+                <p class="text-sm text-gray-500 mb-4">Por favor, preencha pelo menos um campo para enviar o relatório.</p>
+                <button id="close-error-modal" class="mt-3 w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-2 bg-red-600 text-base font-medium text-white hover:bg-red-700">
+                    Fechar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Função para coletar os dados do formulário
+        function coletarDados() {
+            const form = document.getElementById("checklistForm");
+            const dados = new FormData(form);
+            let corpo = "";
+
+            const cliente = dados.get('cliente');
+            const telefone = dados.get('telefone');
+            const tipoEquipamento = dados.get('tipoEquipamento');
+            const modelo = dados.get('modelo');
+            const situacao = dados.get('situacao');
+            const descricao = dados.get('descricao');
+
+            // Adiciona cada campo preenchido ao corpo da mensagem
+            if (cliente) corpo += `Academia / Cliente: ${cliente}\n`;
+            if (telefone) corpo += `Telefone / WhatsApp: ${telefone}\n`;
+            if (tipoEquipamento) corpo += `Tipo do Equipamento: ${tipoEquipamento}\n`;
+            if (modelo) corpo += `Marca / Modelo: ${modelo}\n`;
+            if (situacao) corpo += `Problema Principal: ${situacao}\n`;
+            if (descricao) corpo += `Descrição Detalhada: ${descricao}\n`;
+
+            return corpo;
+        }
+
+        // Função para exibir os modais (janelas de alerta)
+        function exibirModal(modalId) {
+            document.getElementById(modalId).style.display = 'flex';
+        }
+        
+        // Event listeners para fechar os modais
+        document.getElementById('close-success-modal').addEventListener('click', function() {
+            document.getElementById('success-modal').style.display = 'none';
+        });
+
+        document.getElementById('close-error-modal').addEventListener('click', function() {
+            document.getElementById('error-modal').style.display = 'none';
+        });
+
+        // Envia os dados por WhatsApp
+        function enviarPorWhatsapp() {
+            const corpoWhatsapp = coletarDados();
+            const numeroTelefone = "5511976098484";
+            
+            if (corpoWhatsapp.trim() !== '') {
+                // Redireciona diretamente para o link do WhatsApp para maior compatibilidade com celulares
+                window.location.href = `https://wa.me/${numeroTelefone}?text=${encodeURIComponent(corpoWhatsapp)}`;
+                exibirModal('success-modal');
+            } else {
+                exibirModal('error-modal');
+            }
+        }
+    </script>
+</body>
+</html>
